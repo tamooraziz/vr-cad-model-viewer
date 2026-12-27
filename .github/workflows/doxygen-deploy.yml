@@ -3,12 +3,11 @@ name: doxygen-deploy
 
 on:
   push:
-    branches: [master] # Note: this needs to be set to your default branch
-                           # name (this might be "main" rather than "master")
+    branches: [main]
 
 jobs:
 
-  deploy-COMP2_Project:
+  deploy-documentation:
 
     # Defines the operating system for the virtual computer
     runs-on: ubuntu-latest
@@ -24,12 +23,12 @@ jobs:
     - name: Install doxygen
       run: sudo apt-get install -y doxygen
 
-    # Run Doxygen on Worksheet7 folder
+    # Generate the project documentation
     - name: Run Doxygen
       working-directory: ${{github.workspace}}/COMP2_Project
       run: doxygen
 
-        # Deploy html output from Doxygen to ghpages branch
+    # Deploy generated HTML documentation to the gh-pages branch
     - name: Deploy
       uses: JamesIves/github-pages-deploy-action@v4.2.5
       with:
