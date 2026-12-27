@@ -1,11 +1,7 @@
-/**     @file ModelPart.h
-  *
-  *     EEEE2046 - Software Engineering & VR Project
-  *
-  *     Template for model parts that will be added as treeview items
-  *
-  *     P Evans 2022
-  */
+/**
+ * @file ModelPart.h
+ * @brief Represents a CAD model part displayed in the model tree and render views.
+ */
   
 #ifndef VIEWER_MODELPART_H
 #define VIEWER_MODELPART_H
@@ -17,19 +13,6 @@
 #include <vtkMapper.h>
 #include <vtkActor.h>
 #include <vtkTransform.h>
-
-/* VTK headers - will be needed when VTK used in next worksheet,
- * commented out for now
- *
- * Note that there are a few function definitions and variables
- * commented out below - this is because you haven't yet installed
- * the VTK library which is needed.
- */
-//#include <vtkSmartPointer.h>
-//#include <vtkMapper.h>
-//#include <vtkActor.h>
-//#include <vtkSTLReader.h>
-//#include <vtkColor.h>
 
 class ModelPart {
 public:
