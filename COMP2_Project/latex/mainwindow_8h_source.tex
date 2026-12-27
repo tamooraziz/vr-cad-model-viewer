@@ -1,0 +1,73 @@
+\hypertarget{mainwindow_8h_source}{}\doxysection{mainwindow.\+h}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MAINWINDOW\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MAINWINDOW\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_v_r_render_thread_8h}{VRRenderThread.h}}>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <QMainWindow>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include<qmessagebox.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_model_part_8h}{ModelPart.h}}"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_model_part_list_8h}{ModelPartList.h}}"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <QFileDialog>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <qspinbox.h>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <qcheckbox.h>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <qdialog.h>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <qdialogbuttonbox.h>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <vtkSmartPointer.h>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <vtkGenericOpenGLRenderWindow.h>}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ QT\_BEGIN\_NAMESPACE}
+\DoxyCodeLine{00019\ \textcolor{keyword}{namespace\ }Ui\ \{\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_main_window}{MainWindow}};\ \}}
+\DoxyCodeLine{00020\ QT\_END\_NAMESPACE}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_main_window}{MainWindow}}\ :\ \textcolor{keyword}{public}\ QMainWindow}
+\DoxyCodeLine{00023\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00027\ \ \ \ \ \mbox{\hyperlink{class_main_window}{MainWindow}}(QWidget\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00028\ \ \ \ \ \mbox{\hyperlink{class_main_window}{\string~MainWindow}}();}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ updateVRRender();}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ updateVRRenderFromTree(\textcolor{keyword}{const}\ QModelIndex\&\ index);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{public}\ slots:}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_main_window_aa130bf042a5fd6f286a1b8d8537f56e2}{handleButton\_startVR}}();}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_main_window_a3b8d11be7fdad7df2d22c64f2f6fb3a4}{handleButton\_stopVR}}();}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_main_window_a2831822fee8821cbf7a4f99e37c81b69}{handleButton\_modelProperties}}();}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_main_window_a5fcb61a1964bee57779c76668e9ac4e0}{handleButton\_lightEnv}}();}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_main_window_a9323b931037073a8f1f9f35a9a3faabb}{handleButton\_darkEnv}}();}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_main_window_a5fc1d782f3d1c8f9f95898a1b9fe5acd}{handleTreeButton}}();}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_main_window_a3a4866823ec0a9148c03ade962e65cf3}{on\_actionOpen\_File\_triggered}}();}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_main_window_ad3d17973d3111f1ba9805217b6ab58cf}{on\_actionItem\_Options\_triggered}}();}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_main_window_aa2a5945f9c4bf90022f0a7ad3db34c49}{updateRender}}();}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_main_window_a3efc38e6be895f53a3f973906e4174b8}{updateRenderFromTree}}(\textcolor{keyword}{const}\ QModelIndex\&\ index);}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ signals:}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_main_window_a86443ea744fda3e9bad328c2fd1c3d6b}{statusUpdateMessage}}(\textcolor{keyword}{const}\ QString\&\ message,\ \textcolor{keywordtype}{int}\ timeout);}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00107\ \ \ \ \ Ui::MainWindow\ *ui;}
+\DoxyCodeLine{00108\ \ \ \ \ \mbox{\hyperlink{class_model_part_list}{ModelPartList}}*\ partList;}
+\DoxyCodeLine{00109\ \ \ \ \ vtkSmartPointer<vtkRenderer>\ renderer;}
+\DoxyCodeLine{00110\ \ \ \ \ vtkSmartPointer<vtkGenericOpenGLRenderWindow>renderWindow;}
+\DoxyCodeLine{00111\ \ \ \ \ \mbox{\hyperlink{class_v_r_render_thread}{VRRenderThread}}*\ VR\_object;}
+\DoxyCodeLine{00112\ \};}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MAINWINDOW\_H}}
+
+\end{DoxyCode}
