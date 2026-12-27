@@ -1,93 +1,85 @@
 # VR CAD Model Viewer
 
-A C++ desktop application for loading and viewing STL models, with an experimental virtual reality (VR) rendering mode.
+A C++ desktop application for importing and viewing STL CAD models, with an experimental virtual reality (VR) rendering mode.
 
 ## Overview
 
-The application combines a Qt-based desktop interface with the Visualization Toolkit (VTK) for 3D rendering. Users can load STL models into a model tree, inspect the scene in the desktop viewer and launch a separate VR rendering session using VTK's OpenVR integration.
+The application uses Qt Widgets for its desktop interface and the Visualization Toolkit (VTK) for 3D visualisation. Models can be loaded into a shared scene, organised through a model-part hierarchy and inspected in the desktop viewer. An additional VR mode uses VTK's OpenVR integration to render the scene through a compatible headset.
 
 ## Features
 
-- Import multiple STL files into a single scene.
-- Display loaded models in a hierarchical model-part tree.
-- Open a properties dialog for a selected model part.
-- Change the desktop viewer background between light and dark environments.
-- Render the scene using VTK.
-- Launch and stop a VR rendering session through OpenVR.
-- Configure OpenVR controller bindings for supported controller profiles.
+- Import multiple STL files into one scene.
+- Organise loaded models in a hierarchical model-part tree.
+- View and inspect model-part properties.
+- Switch the desktop viewer background between light and dark.
+- Render CAD models using VTK.
+- Start and stop a separate VR rendering session.
+- Use OpenVR controller binding profiles for supported controllers.
 
 ## Technology
 
-- **C++17**
-- **Qt Widgets** – desktop user interface
-- **VTK** – 3D model loading, rendering and OpenVR integration
-- **CMake** – build configuration
-- **OpenVR** – virtual reality runtime and headset integration
-- **Doxygen** – source-code documentation
+| Technology | Purpose |
+| --- | --- |
+| C++17 | Application development |
+| Qt Widgets | Desktop user interface |
+| VTK | STL handling and 3D rendering |
+| OpenVR | VR runtime and headset integration |
+| CMake | Build configuration |
+| Doxygen | API documentation |
 
 ## Repository structure
 
 ```text
 .
 ├── .github/
-│   └── workflows/          # Doxygen documentation workflow
+│   └── workflows/
+│       └── doxygen-deploy.yml  # Generate and publish API documentation
 ├── COMP2_Project/
-│   ├── CMakeLists.txt      # CMake project configuration
+│   ├── CMakeLists.txt          # CMake project configuration
 │   ├── main.cpp
-│   ├── mainwindow.*        # Main application window and UI
-│   ├── ModelPart.*         # STL model-part representation
-│   ├── ModelPartList.*     # Hierarchical model tree
-│   ├── VRRenderThread.*    # Separate VR rendering thread
+│   ├── mainwindow.*            # Main application window
+│   ├── ModelPart.*             # Model-part representation
+│   ├── ModelPartList.*         # Hierarchical model tree
+│   ├── VRRenderThread.*        # VR rendering thread
 │   ├── vtkvr.cpp
-│   └── vrbindings/         # OpenVR controller binding profiles
+│   ├── Doxyfile                # Doxygen configuration
+│   └── vrbindings/             # OpenVR controller binding profiles
 └── README.md
 ```
 
 ## Requirements
 
-To build the application, install the following:
-
 - A C++17-compatible compiler.
 - CMake 3.5 or later.
-- Qt 5 or Qt 6 with the Widgets module.
-- VTK with the modules required by the project, including OpenVR support for VR functionality.
-- The OpenVR runtime and compatible VR hardware to use the VR mode.
+- Qt with the Widgets module.
+- VTK built with the modules required by the project. OpenVR support is required for VR functionality.
+- The OpenVR runtime and compatible VR hardware to use VR mode.
 
-The project was originally configured and packaged on Windows. The CMake configuration contains machine-specific Windows paths in its installation section, so these may need to be adjusted for your local environment. The paths do not represent portable dependency discovery.
+The project was originally configured on Windows. Its CMake configuration includes machine-specific paths in the installation section, which may need to be changed for another environment. Qt and VTK should be built with a compatible compiler and toolchain.
 
-## Building
+## Build
 
-The CMake project is located in `COMP2_Project/`.
-
-Configure the project by pointing CMake to the directory containing your VTK installation's `VTKConfig.cmake` file:
+The CMake project is in `COMP2_Project/`. Configure it by setting `VTK_DIR` to the directory containing your VTK `VTKConfig.cmake` file:
 
 ```bash
 cmake -S COMP2_Project -B build -DVTK_DIR="/path/to/vtk/lib/cmake/vtk"
 cmake --build build --config Release
 ```
 
-If Qt or VTK is installed in a non-standard location, configure the relevant CMake package paths for your environment. For example, you may need to set `CMAKE_PREFIX_PATH` to the Qt installation and `VTK_DIR` to the VTK CMake package directory.
+If Qt or VTK is installed in a non-standard location, you may also need to set `CMAKE_PREFIX_PATH` to the relevant package installation. On Windows, select a CMake generator and compiler that match your Qt and VTK builds (for example, a compatible Visual Studio/MSVC toolchain).
 
-On Windows, use a generator and compiler compatible with the Qt and VTK builds you have installed (for example, Visual Studio with matching MSVC-built dependencies).
+> **Build status:** These are general CMake instructions. A clean build has not yet been verified in a fresh environment, and the repository does not currently include an automated dependency-installation script.
 
-> **Note:** These are general CMake build steps. A clean build has not been verified against a fresh environment, and the project does not currently provide a dependency-installation script or a fully portable setup.
+## Run
 
-## Running
+After building, launch the generated `BaseStation` executable from the build output directory. Ensure the required Qt and VTK runtime libraries can be found by the application.
 
-After a successful build, run the generated `BaseStation` executable from the build output directory. Ensure that the required Qt and VTK runtime libraries are available to the application.
+For VR mode, configure the OpenVR runtime, connect a supported headset and use a VTK build that includes OpenVR support.
 
-To use VR mode, install and configure the OpenVR runtime, connect a supported headset and ensure that the installed VTK build includes OpenVR support.
+## API documentation
 
-## Documentation
+The source documentation is generated with Doxygen and published through GitHub Actions.
 
-The project includes a Doxygen configuration file at `COMP2_Project/Doxyfile`.
+[View the published API documentation](https://tamooraziz.github.io/vr-cad-model-viewer/)
 
-Previously generated API documentation is available at:
-
-[View API documentation](https://mitchell088.github.io/2023_GROUP_COMP2/)
-
-The repository also contains a GitHub Actions workflow for generating and deploying Doxygen documentation. The workflow currently listens for pushes to `master`, while this repository's default branch is `main`; the workflow trigger will need updating for automatic deployment from this repository.
-
-## Project context
-
-This repository contains the application source code, Qt UI files, VTK/OpenVR integration, controller binding profiles and Doxygen configuration.
+The `doxygen-deploy` workflow runs when changes are pushed to `main`. It generates the HTML documentation from `COMP2_Project/Doxyfile` and deploys the output to the `gh-pages` branch.
