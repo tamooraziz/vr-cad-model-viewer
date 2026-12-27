@@ -1,9 +1,11 @@
-
 name: doxygen-deploy
 
 on:
   push:
     branches: [main]
+
+permissions:
+  contents: write
 
 jobs:
 
