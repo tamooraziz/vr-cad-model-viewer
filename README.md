@@ -1,6 +1,6 @@
 # VR CAD Model Viewer
 
-A C++ desktop application for loading and viewing STL models, with an experimental virtual reality (VR) rendering mode. The project was developed by Team COMP2 for the University of Nottingham module **EEEE2046: Practical Engineering Design Solutions and Project Development**.
+A C++ desktop application for loading and viewing STL models, with an experimental virtual reality (VR) rendering mode.
 
 ## Overview
 
@@ -88,16 +88,6 @@ Previously generated API documentation is available at:
 
 The repository also contains a GitHub Actions workflow for generating and deploying Doxygen documentation. The workflow currently listens for pushes to `master`, while this repository's default branch is `main`; the workflow trigger will need updating for automatic deployment from this repository.
 
-## Team
-
-Developed by Team COMP2:
-
-- Mitchell Baugh
-- Subhaan Ahmed
-- Tamoor Aziz
-- Oliver Hedley-Jones
-- Max Booth
-
 ## Project context
 
-This repository contains the team's university group project, including the application source code, Qt UI files, VTK/OpenVR integration, controller binding profiles and Doxygen configuration.
+This repository contains the application source code, Qt UI files, VTK/OpenVR integration, controller binding profiles and Doxygen configuration.
