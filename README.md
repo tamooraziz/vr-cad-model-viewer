@@ -31,6 +31,7 @@
       <ul>
         <li><a href="#built-with">Built With</a></li>
         <li><a href="#features">Features</a></li>
+        <li><a href="#project-structure">Project Structure</a></li>
       </ul>
     </li>
     <li><a href="#getting-started">Getting Started</a>
@@ -39,9 +40,11 @@
         <li><a href="#installation">Installation</a></li>
       </ul>
     </li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#api-documentation">API Documentation</a></li>
-    <li><a href="#project-structure">Project Structure</a></li>
+    <li><a href="#usage">Usage</a>
+      <ul>
+        <li><a href="#api-documentation">API Documentation</a></li>
+      </ul>
+    </li>
   </ol>
 </details>
 
@@ -73,6 +76,26 @@ The application also includes an experimental virtual reality mode using VTK's O
 - Render CAD models using VTK.
 - Start and stop a separate VR rendering session.
 - Use OpenVR controller binding profiles for supported controllers.
+
+### Project Structure
+
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── doxygen-deploy.yml  # Generate and publish API documentation
+├── COMP2_Project/
+│   ├── CMakeLists.txt          # CMake project configuration
+│   ├── main.cpp
+│   ├── mainwindow.*            # Main application window
+│   ├── ModelPart.*             # Model-part representation
+│   ├── ModelPartList.*         # Hierarchical model tree
+│   ├── VRRenderThread.*        # VR rendering thread
+│   ├── vtkvr.cpp
+│   ├── Doxyfile                # Doxygen configuration
+│   └── vrbindings/             # OpenVR controller binding profiles
+└── README.md
+```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -131,9 +154,7 @@ Load STL files into the application to view them in the 3D scene and manage them
 
 ---
 
-<!-- API DOCUMENTATION -->
-
-## API Documentation
+### API Documentation
 
 API documentation is generated with Doxygen and published using GitHub Actions.
 
@@ -143,28 +164,3 @@ The `doxygen-deploy` workflow runs when changes are pushed to `main`. It generat
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
----
-
-<!-- PROJECT STRUCTURE -->
-
-## Project Structure
-
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── doxygen-deploy.yml  # Generate and publish API documentation
-├── COMP2_Project/
-│   ├── CMakeLists.txt          # CMake project configuration
-│   ├── main.cpp
-│   ├── mainwindow.*            # Main application window
-│   ├── ModelPart.*             # Model-part representation
-│   ├── ModelPartList.*         # Hierarchical model tree
-│   ├── VRRenderThread.*        # VR rendering thread
-│   ├── vtkvr.cpp
-│   ├── Doxyfile                # Doxygen configuration
-│   └── vrbindings/             # OpenVR controller binding profiles
-└── README.md
-```
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
