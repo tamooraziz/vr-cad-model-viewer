@@ -1,11 +1,7 @@
-/**		@file VRRenderThread.h
-  *
-  *		EEEE2046 - Software Engineering & VR Project
-  *
-  *		Template to add VR rendering to your application.
-  *
-  *		P Evans 2022
-  */
+/**
+ * @file VRRenderThread.h
+ * @brief Runs the virtual reality rendering loop on a dedicated thread.
+ */
 #ifndef VR_RENDER_THREAD_H
 #define VR_RENDER_THREAD_H
 
