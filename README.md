@@ -150,10 +150,6 @@ After building, launch the generated `BaseStation` executable from the build out
 
 Load STL files into the application to view them in the 3D scene and manage them through the model-part hierarchy. For VR rendering, configure the OpenVR runtime, connect a supported headset and use a VTK build that includes OpenVR support.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
-
 ### API Documentation
 
 API documentation is generated with Doxygen and published using GitHub Actions.
