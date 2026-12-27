@@ -1,11 +1,7 @@
-/**     @file ModelPartList.h
-  *
-  *     EEEE2046 - Software Engineering & VR Project
-  *
-  *     Template for model part list that will be used to create the trewview.
-  *
-  *     P Evans 2022
-  */
+/**
+ * @file ModelPartList.h
+ * @brief Provides the Qt item model for the CAD model hierarchy.
+ */
   
 #ifndef VIEWER_MODELPARTLIST_H
 #define VIEWER_MODELPARTLIST_H
